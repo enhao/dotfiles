@@ -1,0 +1,46 @@
+[user]
+    email =
+    name =
+
+[core]
+    pager = delta
+    editor = vim
+    autocrlf = input
+
+[alias]
+    wipe = !sh -c 'git clean -d --force && git reset --quiet --hard HEAD'
+
+    dirdiff-vscode = difftool --dir-diff --tool=vscode
+    diff-vscode = difftool --tool=vscode
+
+    lg = log --graph --oneline --decorate
+    lgs = log --graph --oneline --simplify-by-decoration
+
+    lga = log --graph --all --oneline --decorate
+    lgas = log --graph --all --oneline --simplify-by-decoration
+
+[diff]
+    tool = vimdiff
+
+[difftool "vscode"]
+    cmd = code --wait --diff $LOCAL $REMOTE
+
+[merge]
+    tool = vimdiff
+
+[mergetool "vscode"]
+    cmd = code --wait $MERGED
+
+[interactive]
+    diffFilter = delta --color-only
+
+[delta]
+    features = decorations
+    whitespace-error-style = 22 reverse
+
+[delta "decorations"]
+    commit-decoration-style = bold yellow box ul
+    file-style = bold yellow ul
+    file-decoration-style = none
+    line-numbers = true
+    side-by-side = true

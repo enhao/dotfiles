@@ -1,0 +1,24 @@
+#!/bin/sh
+
+set -eu
+
+if ! command -v git >/dev/null 2>&1; then
+  echo "git-remote-diff: git command not found" >&2
+  exit 127
+fi
+
+branch=$(git symbolic-ref --short -q HEAD || true)
+
+if [ "$#" -ge 1 ]; then
+  branch=$1
+fi
+
+if [ -z "$branch" ]; then
+  echo "git-remote-diff: unable to determine current branch" >&2
+  exit 1
+fi
+
+git fetch
+
+echo "Showing diff between $branch and origin/$branch"
+git diff "$branch" "origin/$branch"
